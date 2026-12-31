@@ -1,0 +1,40 @@
+studio/config.env
+
+# project media (bade files — repo mein nahi)
+studio/projects/*/raw.*
+studio/projects/*/out/
+studio/projects/*/*.mp4
+studio/projects/*/*.mkv
+studio/projects/*/*.webm
+studio/projects/*/*.jpg
+studio/projects/*/*.jpeg
+studio/projects/*/*.png
+studio/projects/*/*.webp
+studio/projects/chatgpt-samples/
+
+# python / os
+__pycache__/
+*.pyc
+.DS_Store
+._*
+!studio/projects/demo/out/thumb-demo.jpg
+
+# v1.1 project working files
+studio/projects/*/sheets/
+studio/projects/*/fights/
+studio/projects/*/broll/
+studio/projects/*/vo/
+studio/projects/*/sfx/
+studio/projects/*/*.npy
+studio/projects/*/*.source.json
+studio/projects/*/out/_parts_*/
+studio/templates/.flags/
+studio/projects/*/src/
+studio/projects/*/story_*.json
+studio/research/
+studio/templates/.models/
+studio/projects/*/*.persons.json
+studio/projects/*/photos/
+studio/templates/.sfx/
+studio/projects/*/music/
+studio/projects/*/out/*.qc.json

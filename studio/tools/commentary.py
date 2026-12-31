@@ -29,6 +29,7 @@ import argparse, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import FFMPEG, STUDIO, col, ensure, project_dir, probe_dur, run
 import templates as T
+from render import _has_audio
 
 
 def load_env():
@@ -158,7 +159,9 @@ def mix(vid, vo, sfx, out, vo_gain=1.6, music=None, music_gain=0.10):
     if music:
         cmd += ["-stream_loop", "-1", "-i", music]
     duck = "+".join(f"between(t,{at - 0.15:.2f},{at + d + 0.25:.2f})" for at, _, d in vo) or "0"
-    g = [f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.28:enable='{duck}'[orig]"]
+    # --mute wali video mein audio stream nahi hoti -> khamosh track par mix karo
+    base = "[0:a]" if _has_audio(vid) else f"anullsrc=r=48000:cl=stereo:d={probe_dur(vid):.3f},"
+    g = [f"{base}aformat=sample_rates=48000:channel_layouts=stereo,volume=0.28:enable='{duck}'[orig]"]
     mixl = ["[orig]"]
     k = 1
     for j, (at, p, d) in enumerate(vo):

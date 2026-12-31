@@ -15,7 +15,7 @@ def download(url, out, section=None, max_h=480, keyframes=True):
     meta = os.path.abspath(out) + ".source.json"
     want = dict(url=url, section=section, h=max_h)
     try:
-        if os.path.exists(out) and json.load(open(meta)) == want and probe_dur(out) > 0:
+        if os.path.exists(out) and json.load(open(meta, encoding="utf-8")) == want and probe_dur(out) > 0:
             print(col(f"  ✓ pehle se downloaded: {out}  ({probe_dur(out):.0f}s)", "g"))
             return out
     except Exception:
@@ -49,7 +49,7 @@ def download(url, out, section=None, max_h=480, keyframes=True):
                 break
     if not os.path.exists(out) or probe_dur(out) <= 0:
         raise SystemExit(col("✗ download nahi hua (video private/age-restricted? link check karo).", "r"))
-    json.dump(want, open(meta, "w"))
+    json.dump(want, open(meta, "w", encoding="utf-8"))
     print(col(f"  ✓ {out}  ({probe_dur(out):.0f}s)", "g"))
     return out
 

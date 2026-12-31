@@ -79,7 +79,7 @@ def fighter_extent(video, s, e, box=(0, 0, 1, 1)):
     """(x0, x1) 0..1 (poori file ki chaurai mein) jis mein clip ke fighters hain, ya None (kuch na mila)."""
     cache_p = video + ".persons.json"
     try:
-        cache = json.load(open(cache_p))
+        cache = json.load(open(cache_p, encoding="utf-8"))
     except Exception:
         cache = {}
     key = f"{s:.2f}-{e:.2f}"
@@ -103,7 +103,7 @@ def fighter_extent(video, s, e, box=(0, 0, 1, 1)):
         res = (round(x0, 4), round(x1, 4))
     cache[key] = list(res) if res else None
     try:
-        json.dump(cache, open(cache_p, "w"))
+        json.dump(cache, open(cache_p, "w", encoding="utf-8"))
     except Exception:
         pass
     return res

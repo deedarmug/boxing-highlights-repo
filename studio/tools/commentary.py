@@ -35,7 +35,7 @@ def load_env():
     env = {}
     p = os.path.join(STUDIO, "config.env")
     if os.path.exists(p):
-        for ln in open(p):
+        for ln in open(p, encoding="utf-8"):
             ln = ln.strip()
             if ln and not ln.startswith("#") and "=" in ln:
                 k, v = ln.split("=", 1)
@@ -68,7 +68,7 @@ def find_plan(pdir, name):
 
 
 def cmd_timeline(pdir, plan_path):
-    plan = json.load(open(plan_path))
+    plan = json.load(open(plan_path, encoding="utf-8"))
     tl = timeline(plan)
     vid = os.path.join(pdir, plan.get("out", "out/LONG.mp4"))
     lines = [f"# {os.path.basename(plan_path)} -> {plan.get('out')}  (format {plan.get('format')})",
@@ -77,7 +77,7 @@ def cmd_timeline(pdir, plan_path):
         lines.append(f"{a:7.1f}-{b:7.1f}  {sg.get('kind', 'action'):8} in{sg['in']} {sg['s']}-{sg['e']}"
                      + (f"  badge={sg['badge']}" if sg.get("badge") else ""))
     p = os.path.join(pdir, "commentary_timeline.txt")
-    open(p, "w").write("\n".join(lines) + "\n")
+    open(p, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines[:80]))
     print(col(f"\n  ✓ {p}", "g"))
     if os.path.exists(vid):
@@ -129,7 +129,7 @@ def tts_edge(text, voice, path, rate="+8%"):
     exe = shutil.which("edge-tts")
     cmd = [exe] if exe else [sys.executable, "-m", "edge_tts"]
     r = subprocess.run(cmd + ["--voice", voice, f"--rate={rate}", "--text", text, "--write-media", path],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0 or not os.path.exists(path):
         raise SystemExit(col("✗ edge-tts fail — `python3 -m pip install edge-tts` (setup karo) aur internet check karo.\n"
                              + (r.stderr or "")[-300:], "r"))
@@ -183,7 +183,7 @@ def mix(vid, vo, sfx, out, vo_gain=1.6, music=None, music_gain=0.10):
 
 
 def cmd_make(pdir, plan_path, a):
-    plan = json.load(open(plan_path))
+    plan = json.load(open(plan_path, encoding="utf-8"))
     tl = timeline(plan)
     vid = os.path.join(pdir, plan.get("out", "out/LONG.mp4"))
     if not os.path.exists(vid):
@@ -194,7 +194,7 @@ def cmd_make(pdir, plan_path, a):
         cp = os.path.join(pdir, a.script)
         if not os.path.exists(cp):
             raise SystemExit(col(f"✗ {cp} nahi — pehle commentary lines likho (timeline step).", "r"))
-        lines = sorted(json.load(open(cp)), key=lambda x: float(x["at"]))
+        lines = sorted(json.load(open(cp, encoding="utf-8")), key=lambda x: float(x["at"]))
     vdir = ensure(os.path.join(pdir, "vo"))
     env = load_env()
     eng = a.engine

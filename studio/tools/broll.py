@@ -33,7 +33,7 @@ def main():
     pp = os.path.join(pdir, a.plan)
     if not os.path.exists(pp):
         raise SystemExit(col(f"✗ {pp} nahi — pehle build_long.py --plan-only (ya build) chalao.", "r"))
-    plan = json.load(open(pp))
+    plan = json.load(open(pp, encoding="utf-8"))
     segs = plan["segments"]
     if a.action == "list":
         for i, sg in enumerate(segs):
@@ -66,7 +66,7 @@ def main():
         segs.insert(a.after + 1, {"in": k, "s": round(s, 2), "e": round(e, 2), "kind": "broll"})
     tot = sum(x["e"] - x["s"] for x in segs)
     br = sum(x["e"] - x["s"] for x in segs if x.get("kind") == "broll")
-    json.dump(plan, open(pp, "w"), indent=1)
+    json.dump(plan, open(pp, "w", encoding="utf-8"), indent=1)
     print(col(f"  ✓ {pp} — B-roll {br:.0f}s / kul {tot:.0f}s ({br / max(tot, 1) * 100:.0f}%)", "g"))
     if br / max(tot, 1) > 0.10:
         print(col("  ⚠️ B-roll 10% se zyada — kuch hatao.", "y"))

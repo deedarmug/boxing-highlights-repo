@@ -7,6 +7,9 @@
   python3 studio/tools/menu.py thumbs     # thumbnail styles
 """
 import os, re, sys
+for _st in (sys.stdout, sys.stderr):          # Windows: emoji / arrows print par crash na ho
+    if hasattr(_st, "reconfigure"):
+        _st.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NICHE = os.path.join(os.path.dirname(HERE), "niche")

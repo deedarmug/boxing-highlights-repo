@@ -77,7 +77,7 @@ def build(project, template, aspect, clips, clip_len, times, input_file, url, se
         outs.append(R.render(plan, pdir, "fast", 20))
     cfg = dict(project=project, template=template, formats=fmts, clips=len(starts),
                clip_len=clip_len, starts=starts, mute=mute, source=os.path.basename(raw), outputs=outs)
-    with open(os.path.join(out_dir, "config.json"), "w") as f:
+    with open(os.path.join(out_dir, "config.json"), "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2)
     return outs[0] if len(outs) == 1 else outs
 

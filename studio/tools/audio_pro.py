@@ -40,7 +40,7 @@ MUSIC_PROMPTS = {
 def key():
     p = os.path.join(STUDIO, "config.env")
     if os.path.exists(p):
-        for ln in open(p):
+        for ln in open(p, encoding="utf-8"):
             if ln.strip().startswith("ELEVENLABS_API_KEY="):
                 v = ln.split("=", 1)[1].strip().strip('"').strip("'")
                 if v:
@@ -51,7 +51,7 @@ def key():
 def voice_id():
     p = os.path.join(STUDIO, "config.env")
     if os.path.exists(p):
-        for ln in open(p):
+        for ln in open(p, encoding="utf-8"):
             if ln.strip().startswith("ELEVENLABS_VOICE_ID="):
                 v = ln.split("=", 1)[1].strip().strip('"')
                 if v:

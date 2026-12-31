@@ -194,7 +194,7 @@ def main():
         print(col(f"  plan: {pfile}", "b"))
         if not a.plan_only:
             outs.append(R.render(plan, pdir, a.preset))
-    with open(os.path.join(pdir, "out", "config_long.json"), "w") as f:
+    with open(os.path.join(pdir, "out", "config_long.json"), "w", encoding="utf-8") as f:
         json.dump(dict(vars(a), outputs=outs), f, indent=2)
     return outs
 

@@ -418,12 +418,12 @@ def main():
     if a.action == "new":
         if os.path.exists(sp):
             raise SystemExit(col(f"✗ {sp} pehle se hai.", "r"))
-        json.dump(TEMPLATE[a.style], open(sp, "w"), indent=1, ensure_ascii=False)
+        json.dump(TEMPLATE[a.style], open(sp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print(col(f"  ✓ {sp} — ab facts (Wikipedia/BoxRec) + sources (sources.py) + KO waqt (check) bharo.", "g"))
         return
     if not os.path.exists(sp):
         raise SystemExit(col(f"✗ {sp} nahi — pehle: story.py {a.project} new --style countdown", "r"))
-    story = json.load(open(sp))
+    story = json.load(open(sp, encoding="utf-8"))
     ensure_sources(pdir, story, a.h)
     if a.action == "check":
         import sheet

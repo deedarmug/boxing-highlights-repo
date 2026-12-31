@@ -16,6 +16,9 @@ Chuni hui fight ka YouTube URL utha ke de do:
   python3 studio/tools/build_long.py --project <naam> --url "<URL>" --structure best-parts ...
 """
 import argparse, os, re, sys
+for _st in (sys.stdout, sys.stderr):          # Windows: emoji / arrows print par crash na ho
+    if hasattr(_st, "reconfigure"):
+        _st.reconfigure(encoding="utf-8", errors="replace")
 
 try:
     import openpyxl

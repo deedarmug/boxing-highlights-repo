@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Common helpers — paths, ffmpeg/ffprobe, chhote utils. (Roman Urdu comments)"""
 import os, shutil, subprocess, sys, json
+for _st in (sys.stdout, sys.stderr):          # Windows: emoji / arrows print par crash na ho
+    if hasattr(_st, "reconfigure"):
+        _st.reconfigure(encoding="utf-8", errors="replace")
 
 # ---- paths ----
 TOOLS = os.path.dirname(os.path.abspath(__file__))      # studio/tools
@@ -48,7 +51,7 @@ YTDLP = YTDLP_CMD[0]
 
 def ffmpeg_major():
     try:
-        out = subprocess.check_output([FFMPEG, "-version"], text=True).split()
+        out = subprocess.check_output([FFMPEG, "-version"], text=True, encoding="utf-8", errors="replace").split()
         v = out[2] if len(out) > 2 else ""
         return int("".join(ch for ch in v.split(".")[0] if ch.isdigit()) or 0)
     except Exception:
@@ -71,7 +74,7 @@ def run(cmd, quiet=True):
     if cmd and cmd[0] in (FFMPEG, "ffmpeg") and not shutil.which(cmd[0]) and not os.path.exists(cmd[0]):
         raise SystemExit(col("\n✗ ffmpeg nahi mila — pehle `python3 CHECK-MY-PC.py --fix` (Claude se: \"setup karo\").\n", "r"))
     r = subprocess.run(cmd, stdout=(subprocess.DEVNULL if quiet else None),
-                       stderr=subprocess.PIPE, text=True)
+                       stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         tail = "\n".join((r.stderr or "").strip().splitlines()[-4:])
         raise SystemExit(col(f"\n✗ command fail:\n{tail}\n", "r"))
@@ -81,7 +84,7 @@ def run(cmd, quiet=True):
 def probe_dur(path):
     try:
         out = subprocess.check_output([FFPROBE, "-v", "error", "-show_entries",
-                                       "format=duration", "-of", "csv=p=0", path], text=True)
+                                       "format=duration", "-of", "csv=p=0", path], text=True, encoding="utf-8", errors="replace")
         return float(out.strip())
     except Exception:
         return 0.0
@@ -90,7 +93,7 @@ def probe_dur(path):
 def probe_wh(path):
     try:
         out = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "v:0",
-                                       "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", path], text=True)
+                                       "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", path], text=True, encoding="utf-8", errors="replace")
         w, h = out.strip().split("x")[:2]
         return int(w), int(h)
     except Exception:

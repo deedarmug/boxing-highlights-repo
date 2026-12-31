@@ -28,7 +28,7 @@ def ego_run(js, timeout=180):
     if not exe:
         return None
     try:
-        r = subprocess.run([exe, "nodejs"], input=js, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run([exe, "nodejs"], input=js, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
         return (r.stdout or "") + (r.stderr or "")
     except Exception:
         return None
@@ -57,7 +57,7 @@ console.log("@@OK@@");
     if not out or "@@OK@@" not in out or not os.path.exists(outf):
         return None
     try:
-        return json.load(open(outf))
+        return json.load(open(outf, encoding="utf-8"))
     finally:
         os.remove(outf)
 
@@ -152,7 +152,7 @@ def cmd_record(name, ko_only):
         out.append(item)
     ensure(OUT)
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-    json.dump(dict(fighter=name, source=wiki_url(name), via=src, rows=out), open(os.path.join(OUT, f"{slug}_record.json"), "w"),
+    json.dump(dict(fighter=name, source=wiki_url(name), via=src, rows=out), open(os.path.join(OUT, f"{slug}_record.json"), "w", encoding="utf-8"),
               indent=1, ensure_ascii=False)
     print(col(f"# {name} — {len(out)} {'KO wins' if ko_only else 'fights'}  (Wikipedia via {src})", "c"))
     for it in out:
@@ -165,7 +165,7 @@ def cmd_page(url):
     ensure(OUT)
     slug = re.sub(r"[^a-z0-9]+", "-", url.lower().split("//")[-1])[:80].strip("-")
     p = os.path.join(OUT, f"{slug}.txt")
-    open(p, "w").write(d["text"])
+    open(p, "w", encoding="utf-8").write(d["text"])
     print(d["text"][:3000])
     print(col(f"\n  ✓ {p}  ({len(d['text'])} chars, via {src})", "g"))
 
@@ -216,7 +216,7 @@ def cmd_photos(query, n, project):
         print(f"  ✓ {name}  ({lic})")
         if got >= n:
             break
-    open(os.path.join(d, "CREDITS.txt"), "a").write("\n".join(credits) + "\n")
+    open(os.path.join(d, "CREDITS.txt"), "a", encoding="utf-8").write("\n".join(credits) + "\n")
     print(col(f"  {got} photos -> {d}  (CREDITS.txt: description mein credit do)", "g"))
 
 

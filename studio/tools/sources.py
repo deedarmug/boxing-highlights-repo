@@ -44,7 +44,7 @@ def search(q, n=12):
     out = []
     for query in (f"{q} full fight", f"{q} highlights knockout"):
         p = subprocess.run([*YTDLP_CMD, "--flat-playlist", "-j", f"ytsearch{n}:{query}"],
-                           capture_output=True, text=True, timeout=180)
+                           capture_output=True, text=True, timeout=180, encoding="utf-8", errors="replace")
         for ln in p.stdout.splitlines():
             try:
                 d = json.loads(ln)

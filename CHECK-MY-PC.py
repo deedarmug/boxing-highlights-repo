@@ -5,6 +5,9 @@
     python3 CHECK-MY-PC.py --fix    jo ❌ hai woh khud install (ffmpeg + python packages)
 """
 import importlib, importlib.util as iu, os, platform, shutil, subprocess, sys
+for _st in (sys.stdout, sys.stderr):          # Windows: emoji / arrows print par crash na ho
+    if hasattr(_st, "reconfigure"):
+        _st.reconfigure(encoding="utf-8", errors="replace")
 
 OK, BAD, OPT = "✅", "❌", "➖"
 WIN = platform.system() == "Windows"
@@ -25,9 +28,9 @@ def line(ok, name, msg="", optional=False):
 def pip_install(pkgs):
     """pip install; Mac Homebrew Python 'externally-managed' error de to --user --break-system-packages."""
     base = [sys.executable, "-m", "pip", "install", "-U", *pkgs]
-    r = subprocess.run(base, capture_output=True, text=True)
+    r = subprocess.run(base, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0 and "externally-managed" in (r.stderr + r.stdout):
-        r = subprocess.run(base + ["--user", "--break-system-packages"], capture_output=True, text=True)
+        r = subprocess.run(base + ["--user", "--break-system-packages"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print("   ❌ pip install fail:\n   " + "\n   ".join((r.stderr or r.stdout).strip().splitlines()[-3:]))
     importlib.invalidate_caches()
@@ -35,7 +38,7 @@ def pip_install(pkgs):
 
 def ffmpeg_version():
     try:
-        v = subprocess.check_output(["ffmpeg", "-version"], text=True).split()[2]
+        v = subprocess.check_output(["ffmpeg", "-version"], text=True, encoding="utf-8", errors="replace").split()[2]
         return v
     except Exception:
         return ""

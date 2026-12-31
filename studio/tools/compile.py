@@ -52,7 +52,7 @@ def fighter_urls(name, n):
 def yt_duration(url):
     try:
         o = subprocess.check_output([*YTDLP_CMD, "--no-playlist", "--print", "duration", url],
-                                    text=True, stderr=subprocess.DEVNULL, timeout=120)
+                                    text=True, stderr=subprocess.DEVNULL, timeout=120, encoding="utf-8", errors="replace")
         return float(o.strip().splitlines()[-1])
     except Exception:
         return None
@@ -90,7 +90,7 @@ def main():
     if a.urls:
         lines += [x.strip() for x in a.urls.split(",") if x.strip()]
     if a.from_file:
-        lines += [x.strip() for x in open(a.from_file) if x.strip() and not x.startswith("#")]
+        lines += [x.strip() for x in open(a.from_file, encoding="utf-8") if x.strip() and not x.startswith("#")]
     for ln in lines:
         m = re.match(r"(\S+?)(?:@(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?))?$", ln.split()[0])
         items.append((ln, m.group(1), (float(m.group(2)), float(m.group(3))) if m.group(2) else None))
@@ -130,7 +130,7 @@ def main():
         raise SystemExit(col("✗ koi clip nahi bana.", "r"))
     if a.style == "countdown":
         found.sort(key=lambda x: x["score"])             # sab se kamzor pehle (#N) … sab se zabardast aakhir (#1)
-    json.dump(found, open(os.path.join(pdir, "compile.json"), "w"), indent=1)
+    json.dump(found, open(os.path.join(pdir, "compile.json"), "w", encoding="utf-8"), indent=1)
     inputs = [os.path.join("fights", f["file"]) for f in found]
     segs = []
     for k, f in enumerate(found):

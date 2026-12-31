@@ -424,7 +424,7 @@ def _part(job):
     cmd += (["-an"] if mute else ["-c:a", "aac", "-b:a", "160k", "-ar", "48000"])
     cmd += ["-f", "mpegts", outp]
     import subprocess
-    r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         return i, (r.stderr or "").strip().splitlines()[-3:]
     return i, None
@@ -599,7 +599,7 @@ def render(plan, plan_dir, preset="veryfast", crf=21):
             if done % 10 == 0 or done == n:
                 print(col(f"    {done}/{n}", "b"), flush=True)
     lst = os.path.join(tmp, "list.txt")
-    with open(lst, "w") as f:
+    with open(lst, "w", encoding="utf-8") as f:
         for j in jobs:
             f.write(f"file '{os.path.basename(j[-1])}'\n")
     # jodo: video copy; awaaz ek hi level par (-16 LUFS, YouTube standard) — purani fights bahut halki hoti hain
@@ -629,7 +629,7 @@ def qc_faces(out, plan, plan_dir, jobs):
     except Exception as e:
         print(col(f"  ⚠️ QC chal nahi saka: {e}", "y"))
         return None
-    json.dump({"video": os.path.basename(out), "face_cut": probs}, open(os.path.splitext(out)[0] + ".qc.json", "w"), indent=1)
+    json.dump({"video": os.path.basename(out), "face_cut": probs}, open(os.path.splitext(out)[0] + ".qc.json", "w", encoding="utf-8"), indent=1)
     if probs:
         print(col(f"  ❌ QC FAIL: {len(probs)} jagah chehra kata: " + ", ".join(f"{a}s ({k}, {s})" for a, k, s in probs[:8]), "r"))
         print(col("     -> plan.json mein us segment ka waqt/photo badlo ya 'no_reframe': true, phir render.py", "r"))
@@ -643,14 +643,14 @@ def _has_audio(path):
     from common import FFPROBE
     try:
         o = subprocess.check_output([FFPROBE, "-v", "error", "-select_streams", "a", "-show_entries",
-                                     "stream=index", "-of", "csv=p=0", path], text=True)
+                                     "stream=index", "-of", "csv=p=0", path], text=True, encoding="utf-8", errors="replace")
         return bool(o.strip())
     except Exception:
         return False
 
 
 def save_plan(plan, path):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(plan, f, indent=1)
     return path
 
@@ -665,7 +665,7 @@ if __name__ == "__main__":
         pp = os.path.join(pp, pname)
     elif not os.path.exists(pp):
         pp = os.path.join(STUDIO, "projects", pp, pname)
-    plan = json.load(open(pp))
+    plan = json.load(open(pp, encoding="utf-8"))
     if "--format" in sys.argv:
         plan["format"] = sys.argv[sys.argv.index("--format") + 1]
     render(plan, os.path.dirname(os.path.abspath(pp)))

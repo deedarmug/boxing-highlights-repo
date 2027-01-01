@@ -27,8 +27,8 @@ Supported formats include 16:9 long-form video, 9:16 Shorts/Reels, 4:3, 1:1, and
 - For related sports or experiments, create a separate working folder and keep the main project stable.
 
 ## 📚 Library (user ko batane ke liye)
-9,911 full fights (1921–2026, 69 YouTube channels, har ek ka link) · 6,748 boxers (fighter-wise list; 252 boxers ki 10+ fights)
-· 618 chuni hui fights ki "pehle banao" list (top 120 alag). Muhammad Ali 166, Chavez 164, Holmes 123, Tyson 122, Holyfield 116 …
+9,929 full fights (1921–2026, 69 YouTube channels, har ek ka link) · 6,756 boxers (fighter-wise list; 252 boxers ki 10+ fights)
+· 618 chuni hui fights ki "pehle banao" list (top 120 alag). Muhammad Ali 167, Chavez 164, Holmes 123, Tyson 124, Holyfield 117 …
 
 Poori instructions:
 

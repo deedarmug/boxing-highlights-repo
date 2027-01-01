@@ -1,5 +1,10 @@
 # Updates
 
+## Library update (2027-01-01)
+- 18 nayi full fights (30 min se lambi) jo list mein nahi thin. `Source` column mein `Update (1 Jan 2027)` likha hai.
+- Ab 9,929 fights aur 6,756 boxers. Fighter-wise list bhi update hai.
+- Interviews, highlights, press conference aur fight marathons shamil nahi kiye.
+
 ## v1.4 (2026-12-16) — "premium pass" + chehra kabhi na kate
 - **Face-safe crop**: photos, chapter cards, thumbnails — pehle chehra detect (YuNet), crop chehre ko poora andar rakhta hai;
   na ho sake to poori tasveer blur bg par. Koi chehra beech se nahi katega.

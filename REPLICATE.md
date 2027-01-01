@@ -44,7 +44,7 @@ thumbnail.py (styles)  ·  menu.py (start menu)  ·  sheet.py (contact sheet se 
 - EGO Lite (`tools/ego/` install scripts, `.claude/skills/ego-browser`) pehle; na chale to direct HTTP.
 - Library = 3 xlsx: **ALL fights** (channel, title, saal, duration, URL, source) · **BY FIGHTER** · **"pehle banao" priority list**.
 - Sirf original, free, poori upload fights. Highlights / reactions / doosron ki edits library mein nahi.
-- Boxing library: 9,911 fights (1921–2026, 69 channels) · 6,748 boxers · 618 priority.
+- Boxing library: 9,929 fights (1921–2026, 69 channels) · 6,756 boxers · 618 priority.
 
 ## 4. Competitors + thumbnails + editing DNA (`studio/niche/`)
 - `COMPETITORS.md`: faceless channels alag (asal focus), organizations alag; har link verify.

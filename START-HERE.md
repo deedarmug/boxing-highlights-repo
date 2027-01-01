@@ -9,4 +9,4 @@ Kuch manually download / install **nahi** karna. Bas:
 3. Claude sab khud karta hai (download, ffmpeg/python, key). Aagay se Claude Code mein **boxing-highlights-studio** folder kholo
    aur likho: **"highlight banao"** → Claude format, video type aur fight poochega.
 
-Library: 9,911 full fights (1921–2026) · 6,748 boxers · 618 chuni hui "pehle banao" fights.
+Library: 9,929 full fights (1921–2026) · 6,756 boxers · 618 chuni hui "pehle banao" fights.
